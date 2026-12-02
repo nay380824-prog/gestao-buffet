@@ -108,6 +108,8 @@ h1{font-size:30px;line-height:1.12;font-weight:700;margin:0 0 8px;letter-spacing
 .chip:active{border-color:var(--ouro)}
 .apagado{opacity:.4}
 .hidden{display:none!important}
+.aviso-col{border:2px solid var(--amarelo);background:#23210a;border-radius:14px;padding:12px 14px;margin:16px 0 0;font-size:16px;line-height:1.4;color:#f1ecc0}
+.aviso-col b{display:block;color:var(--amarelo);margin-bottom:4px}
 
 /* dinheiro */
 .preco{background:var(--placa);border:2px solid var(--linha);border-radius:18px;padding:16px;margin:0 0 14px}
@@ -202,6 +204,9 @@ textarea.dourado{color:var(--ouro2);border-left:6px solid var(--ouro)}
 .pg.orc .nota{font-style:italic;font-size:13.5px;color:var(--ouro);margin:-14px 0 18px 26px}
 .pg.orc .tot{color:var(--ouro);font-weight:700;font-size:20px;margin:14px 0 22px}
 .pg.orc .ass{text-align:center;line-height:1.5;margin-top:10px}
+.pg.orc .obsfiscal{color:var(--ouro);font-size:13.4px;line-height:1.45;margin:26px 0 0}
+.pg.orc .obsfiscal p{margin:0 0 7px}
+.pg.orc .obsfiscal p:last-child{margin:0}
 .pg.orc .grade{display:flex;flex-wrap:wrap;padding:0 30px}
 .pg.orc .sec{width:50%;padding:0 10px 22px}
 .pg.orc .sec.inteira{width:100%}
@@ -219,20 +224,20 @@ textarea.dourado{color:var(--ouro2);border-left:6px solid var(--ouro)}
 .pg.mao .corpo .sub{color:var(--ouro);font-style:italic;margin-bottom:22px}
 /* contrato */
 .pg.ctr{background:#fff;color:#000;font-family:'Tinos','Times New Roman',Times,serif;font-size:14.9px;line-height:1.3}
-.pg.ctr .miolo{padding:58px 66px}
+.pg.ctr .miolo{padding:48px 66px}
 .pg.ctr h2{text-align:center;font-size:16.5px;margin:0 0 16px;font-weight:700}
-.pg.ctr p{margin:0 0 12px;text-align:justify}
+.pg.ctr p{margin:0 0 10px;text-align:justify}
 .pg.ctr .ind{margin-left:52px}
 .pg.ctr .ind u{text-decoration:underline}
 .pg.ctr .banco{display:flex;margin:0 0 12px}
 .pg.ctr .banco .l{width:270px;margin-left:52px}
 .pg.ctr .banco .r{text-align:center;flex:1;line-height:1.55}
-.pg.ctr .data{text-align:center;margin:24px 0 46px}
+.pg.ctr .data{text-align:center;margin:20px 0 8px}
 .pg.ctr .assin{text-align:center;margin-top:40px;line-height:1.5}
 .pg.ctr .assin b{display:block}
-.pg.ctr .assinaturas{display:flex;gap:46px;margin-top:30px}
+.pg.ctr .assinaturas{display:flex;gap:46px;margin-top:18px}
 .pg.ctr .assinaturas .col{flex:1;min-width:0;text-align:center;line-height:1.5}
-.pg.ctr .assinaturas .espaco{height:92px}
+.pg.ctr .assinaturas .espaco{height:84px}
 .pg.ctr .assinaturas b{display:block;border-top:1px solid #000;padding-top:7px}
 .pg.orc .notacri{font-style:italic;font-size:13.5px;color:var(--ouro);margin:-12px 0 20px}
 .pg.orc .tots{margin:14px 0 22px}
@@ -262,7 +267,11 @@ const CONFIG = {
   },
   // Quem vê na tela inicial o que TODO MUNDO fez (os outros veem só os próprios)
   ADMINS: ['Nayara'],
-  TELEFONES: '(61) 98265-5292\n(61) 98108-9458',
+  // Observação do rodapé da 1ª página do orçamento de buffet. O que estiver entre *asteriscos* sai em negrito.
+  OBS_FISCAL: [
+    'Observação: Os valores deste orçamento referem-se à prestação de serviço por pessoa física, *sem emissão de nota fiscal.*',
+    'Caso seja solicitada a emissão de nota fiscal, será enviado um *orçamento específico*, considerando os encargos adicionais correspondentes.'
+  ],
   INSTAGRAM_URL: 'https://www.instagram.com/churrascoembrasilia',
   SITE_URL: 'https://churrascoembrasilia.com.br',
   VALIDADE_DIAS: 20,
@@ -333,7 +342,7 @@ function modeloBuffet(){
     },
     obs:'',
     fecho:'Se tiver dúvidas ou quiser fazer alterações estamos a disposição.',
-    assinatura:'Atenciosamente,\nSaymon/Mayron\n' + CONFIG.TELEFONES,
+    assinatura:'Atenciosamente,\nSaymon/Mayron',
     cardapio:[
       [ // página 2
         {t:'Entradas', l:'meia', i:['Pão de alho (feito com alho, maionese e orégano)','Coração de frango','Coxinha da asa','Linguiças','Iscas de carne']},
@@ -395,6 +404,8 @@ function modeloContrato(orc){
       fornece:'O CONTRATADO fornecerá o material e pessoal necessário à prestação do serviço acima descrito, conforme orçamento enviado, exceto mesas, cadeiras e toalhas para a acomodação dos convidados.',
       danos:'O CONTRATADO responderá por danos decorrentes da prestação do serviço contratado, que resultem da imperícia ou negligência de seus empregados, segundo os princípios gerais de responsabilidade.',
       quebra:'O CONTRATANTE responderá pela quebra ou extravio de pratos, copos e/ou talheres, que derem causa, o contratante ou seus convidados.',
+      cancela1:'O cancelamento comunicado pelo CONTRATANTE com antecedência mínima de 7 (sete) dias da data do evento dará direito à devolução integral do adiantamento.',
+      cancela2:'O cancelamento comunicado pelo CONTRATANTE com menos de 7 (sete) dias da data do evento implicará multa de 20% (vinte por cento) sobre o valor total do contrato, descontada do adiantamento, acrescida das despesas já realizadas e comprovadas com a compra de insumos (carnes, bebidas e afins). O saldo restante será devolvido em até 10 (dez) dias.',
       foro:'As partes elegem o foro de Brasília, DF para dirimir quaisquer dúvidas decorrentes do presente contrato.',
       final:'CONTRATANTE e CONTRATADO concordam e estão ajustados com todas as normas e cláusulas estipuladas neste contrato e assim assinam o presente termo em 2 (duas) vias de igual teor, os quais passam a ter força legal entre as partes.'
     }
@@ -458,7 +469,11 @@ function cabOrc(o){
 }
 const par = p => `<p class="${p.c==='d'?'d':''}">${esc(p.t)}</p>`;
 function blocoPix(o){ const k=CONFIG.CONTRATADOS[o.pixDe]||CONFIG.CONTRATADOS.saymon; return `<p class="c">${k.pixOrc.map(esc).join('<br>')}</p>`; }
-function fechoAss(o){ return `${o.obs?`<p>${esc(o.obs)}</p>`:''}<p class="c">${esc(o.fecho)}</p><div class="ass">${esc(o.assinatura).replace(/\n/g,'<br>')}</div>`; }
+function negrito(t){ return esc(t).replace(/\*([^*]+)\*/g,'<b>$1</b>'); }
+function fechoAss(o){
+  const obsF=(CONFIG.OBS_FISCAL||[]).filter(t=>String(t||'').trim());
+  return `${o.obs?`<p>${esc(o.obs)}</p>`:''}<p class="c">${esc(o.fecho)}</p><div class="ass">${esc(o.assinatura).replace(/\n/g,'<br>')}</div>`
+    +(obsF.length?`<div class="obsfiscal">${obsF.map(t=>`<p>${negrito(t)}</p>`).join('')}</div>`:''); }
 function fimPag(semDuvida){ return `<div class="fim"><div class="txt">${semDuvida?'':'Em caso de dúvidas, seguimos à disposição.<br>'}Conheça o nosso instagram, clicando aqui:<br><a href="${CONFIG.INSTAGRAM_URL}">@churrascoembrasilia</a><br><br>Acesse o nosso site:<br><a href="${CONFIG.SITE_URL}">Clicando aqui</a></div><img src="${IMG_FLAG}"></div>`; }
 
 function valoresBuffet(o){
@@ -520,7 +535,7 @@ function paginasContrato(k){
   const extras=(k.extras||[]).map(textoExtra).filter(Boolean).map(t=>`<p>${esc(t).replace(/^O CONTRATADO/,'O <b>CONTRATADO</b>').replace(/^O CONTRATANTE/,'O <b>CONTRATANTE</b>')}</p>`).join('');
   return [`<div class="pg ctr"><div class="miolo">
     <h2>CONTRATO</h2>
-    <p><b>CONTRATANTE:</b> ${esc(k.contratante.nome||'NOME COMPLETO')}, CPF ${esc(k.contratante.cpf||'000.000.000-00')}, endereço: ${esc(k.contratante.endereco||'Brasília, DF')}.</p>
+    <p><b>CONTRATANTE:</b> ${esc(k.contratante.nome||'NOME COMPLETO')}, ${rotuloDoc(k.contratante.cpf)} ${esc(k.contratante.cpf||'000.000.000-00')}, endereço: ${esc(k.contratante.endereco||'Brasília, DF')}.</p>
     <p><b>CONTRATADO:</b> ${esc(ct.nome)}, CPF ${esc(ct.cpf)}, endereço: ${esc(ct.endereco)}.</p>
     <p><b>OBJETO:</b> Prestação de Serviços do tipo: ${servHtml} para ${fraseCtrPessoas(k)}, no valor total de ${moedaCtr(k.total)} (${extenso(k.total)}), a ser prestado no dia ${dataExt(k.data)}, no horário compreendido entre ${horaCtr(k.horaIni)} e ${horaCtr(k.horaFim)}, no seguinte endereço: ${esc(k.endereco)}.</p>
     <p>${esc(k.textos.fornece).replace('O CONTRATADO','O <b>CONTRATADO</b>')}</p>
@@ -531,6 +546,7 @@ function paginasContrato(k){
     ${extras}
     <p>${esc(k.textos.danos).replace('O CONTRATADO','O <b>CONTRATADO</b>')}</p>
     <p>${esc(k.textos.quebra).replace('O CONTRATANTE','O <b>CONTRATANTE</b>')}</p>
+    ${[k.textos.cancela1,k.textos.cancela2].filter(t=>String(t||'').trim()).map(t=>`<p>${esc(t).replace('pelo CONTRATANTE','pelo <b>CONTRATANTE</b>')}</p>`).join('')}
     <p><b>A proposta/orçamento enviada, mais os e-mails e mensagens eletrônicas trocadas, quando acordados e respondidos</b> são parte integrante deste contrato e deverão ser cumpridos na íntegra por ambas as partes.</p>
     <p>${esc(k.textos.foro)}</p>
     <p>${esc(k.textos.final).replace(/^CONTRATANTE e CONTRATADO/,'<b>CONTRATANTE</b> e <b>CONTRATADO</b>')}</p>
@@ -615,13 +631,18 @@ function ligarStepper(el,set){
   inp.addEventListener('input',()=>set(parseInt(inp.value)||0));
   el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ inp.value=b.dataset.q; set(+b.dataset.q); });
 }
-function mascaraCPF(inp){
-  inp.addEventListener('input',()=>{ const d=inp.value.replace(/\D/g,'').slice(0,11); let s=d;
-    if(d.length>9) s=d.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
-    else if(d.length>6) s=d.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
-    else if(d.length>3) s=d.replace(/(\d{3})(\d{1,3})/,'$1.$2');
-    inp.value=s; });
+/* aceita CPF (11 dígitos) e CNPJ (14), formatando conforme o tamanho */
+function formatarDoc(v){
+  const d=String(v||'').replace(/\D/g,'').slice(0,14);
+  if(d.length>11) return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{1,2})/,'$1.$2.$3/$4-$5')
+                          .replace(/(\d{2})(\d{3})(\d{3})(\d{1,4})$/,'$1.$2.$3/$4');
+  if(d.length>9) return d.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+  if(d.length>6) return d.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+  if(d.length>3) return d.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+  return d;
 }
+const rotuloDoc=v=>String(v||'').replace(/\D/g,'').length>11?'CNPJ':'CPF';
+function mascaraCPF(inp){ inp.addEventListener('input',()=>{ inp.value=formatarDoc(inp.value); }); }
 function redesenhar(k){ const el=document.getElementById('corpo'); const y=window.scrollY; el.innerHTML=PASSOS[k].corpo(); PASSOS[k].montar(el); window.scrollTo(0,y); }
 
 /* ---------- contas ---------- */
@@ -898,11 +919,13 @@ const PASSOS={
     nome:'Contratante',
     titulo:()=>'Quem está contratando?',
     sub:()=>'Nome e CPF do jeito que estão no documento do cliente.',
-    corpo:()=>campo('Nome completo','contratante.nome','Ex.: Maria Souza Lima','autocomplete="off"')
-      +campo('CPF','contratante.cpf','000.000.000-00','inputmode="numeric" class="cpf"')
+    corpo:()=>`<button type="button" class="bt2" id="bColar" style="margin:0 0 22px">Colar a resposta do cliente</button>`
+      +campo('Nome completo','contratante.nome','Ex.: Maria Souza Lima','autocomplete="off"')
+      +campo('CPF ou CNPJ','contratante.cpf','000.000.000-00','inputmode="numeric" class="cpf"')
       +campo('Endereço do cliente','contratante.endereco','Ex.: SQS 308, Bloco C, Apto 101, Brasília, DF'),
-    montar:el=>{ mascaraCPF(el.querySelector('.cpf')); ligar(el,doc.ctr,p=>{ if(p==='contratante.nome') doc.orc.cliente=doc.ctr.contratante.nome; }); },
-    resumo:()=>{ const c=doc.ctr.contratante; return [c.nome||'Sem nome', c.cpf?'CPF '+c.cpf:'sem CPF'].join(', '); }
+    montar:el=>{ el.querySelector('#bColar').onclick=telaColar;
+      mascaraCPF(el.querySelector('.cpf')); ligar(el,doc.ctr,p=>{ if(p==='contratante.nome') doc.orc.cliente=doc.ctr.contratante.nome; }); },
+    resumo:()=>{ const c=doc.ctr.contratante; return [c.nome||'Sem nome', c.cpf?rotuloDoc(c.cpf)+' '+c.cpf:'sem CPF'].join(', '); }
   },
 
   servico:{
@@ -1147,6 +1170,7 @@ function telaBusca(){
 function completar(d){
   const base = d.tipo==='mao' ? modeloMao() : d.tipo==='contrato' ? modeloContratoAvulso() : modeloBuffet();
   d.orc=Object.assign({}, base, d.orc||{});
+  if(!d.orc.textosMudou) d.orc.assinatura=base.assinatura;   // quem nunca editou segue o padrão atual
   if(!d.orc.convidados || typeof d.orc.convidados!=='object') d.orc.convidados=base.convidados;
   if(!Array.isArray(d.orc.intro) || !d.orc.intro.length) d.orc.intro=base.intro;
   if(!Array.isArray(d.orc.extras)) d.orc.extras=[];
@@ -1183,6 +1207,162 @@ async function abrirRegistro(id,botao){
     telaPronto(true);
   }catch(e){ console.warn(e); toast('Não deu pra abrir. Confira a internet e tente de novo.'); }
   finally{ if(botao){ botao.disabled=false; if(txt) botao.querySelector('b').textContent=txt; } }
+}
+
+/* =====================================================================
+   LER A RESPOSTA DO CLIENTE
+   Eles mandam um formulário pronto, mas nem todo cliente responde igual.
+   Primeiro procura pelos rótulos ("Nome completo:"). O que vier solto é
+   reconhecido pelo formato: CPF tem 11 dígitos, data tem barra, e assim por diante.
+   ===================================================================== */
+function campoDoRotulo(rot){
+  const t=normB(rot);
+  if(/endereco|local|onde/.test(t)){
+    if(/evento|festa|churrasc/.test(t)) return 'endEvento';
+    if(/resid|moradia|casa/.test(t)) return 'endResid';
+    return 'endereco?';
+  }
+  if(/cpf|cnpj|documento/.test(t)) return 'doc';
+  if(/data|dia do/.test(t)) return 'data';
+  if(/hora|inicio|comeca/.test(t)) return 'hora';
+  if(/modalidade|pacote|bebida|opcao/.test(t)) return 'modal';
+  if(/convidado|quantidade|pessoas|adultos|qtd/.test(t)) return 'qtd';
+  if(/nome|contratante/.test(t)) return 'nome';
+  return '';
+}
+function modalidadeDoTexto(s){
+  const t=normB(s);
+  if(/nao alcool|sem alcool|refriger|suco/.test(t)) return 'refri';
+  if(/alcool|cerveja|caipir|chopp/.test(t)) return 'alc';
+  if(/sem bebida/.test(t)) return 'sem';
+  return '';
+}
+function dataDoTexto(s){
+  const m=String(s).match(/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})(?:\s*[\/\-.]\s*(\d{2,4}))?/);
+  if(!m) return '';
+  const dia=+m[1], mes=+m[2]; let ano=m[3]?+m[3]:null;
+  if(ano!=null && ano<100) ano+=2000;
+  if(dia<1||dia>31||mes<1||mes>12) return '';
+  const hj=new Date(); hj.setHours(0,0,0,0);
+  if(ano==null){ ano=hj.getFullYear(); if(new Date(ano,mes-1,dia)<hj) ano++; }   // sem ano: assume a data futura mais próxima
+  const dt=new Date(ano,mes-1,dia);
+  if(dt.getDate()!==dia||dt.getMonth()!==mes-1) return '';
+  return `${ano}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+}
+function horaDoTexto(s){
+  const m=String(s).match(/(\d{1,2})\s*(?:[:h]\s*(\d{1,2}))?/i);
+  if(!m) return '';
+  const hh=+m[1], mm=m[2]?+m[2]:0;
+  if(hh>23||mm>59) return '';
+  return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+}
+function lerMensagem(txt){
+  const out={}; const soltas=[]; let pendente=null;
+  String(txt||'').split(/\r?\n/).forEach(bruta=>{
+    const l=bruta.replace(/[*_`~]/g,'').replace(/^\s*[-•·–—>#]+\s*/,'').trim();
+    if(!l) return;
+    const i=l.indexOf(':');
+    if(i>0 && i<=70){
+      let campo=campoDoRotulo(l.slice(0,i));
+      const val=l.slice(i+1).trim();
+      if(campo==='endereco?') campo = !out.endResid?'endResid' : (!out.endEvento?'endEvento':'');
+      if(campo){ if(val) out[campo]=val; else pendente=campo; return; }
+    }
+    if(pendente){ out[pendente]=l; pendente=null; return; }
+    const semDP=[
+      [/^(?:cpf|cnpj|documento)\b\D{0,6}(.+)$/i,'doc'],
+      [/^(?:data|dia)\b[^0-9]{0,30}(\d.+)$/i,'data'],
+      [/^(?:hora|horario|hor\u00e1rio|in[ií]cio|come[cç]a)\b[^0-9]{0,30}(\d.+)$/i,'hora'],
+      [/^(?:nome)\b\s*[-\u2013]?\s*(.+)$/i,'nome'],
+      [/^(?:endere[cç]o|local)\b\s*[-\u2013]?\s*(.+)$/i,'endereco?'],
+      [/^(?:modalidade|pacote)\b\s*[-\u2013]?\s*(.+)$/i,'modal'],
+      [/^(?:quantidade|convidados|pessoas|adultos)\b\D{0,10}(\d.*)$/i,'qtd']
+    ];
+    for(const [re,c] of semDP){
+      const mm=l.match(re); if(!mm) continue;
+      let campo=c; if(campo==='endereco?') campo = !out.endResid?'endResid' : (!out.endEvento?'endEvento':'');
+      if(campo && !out[campo]){ out[campo]=mm[1].trim(); return; }
+    }
+    soltas.push(l);
+  });
+  // o que veio sem rótulo: reconhece pelo formato
+  const textos=[];
+  soltas.forEach(l=>{
+    const dig=l.replace(/\D/g,''), soNum=/^[\d\s.\-\/]+$/.test(l);
+    if(!out.doc && soNum && (dig.length===11||dig.length===14)) return void(out.doc=l);
+    if(!out.data && /^\d{1,2}\s*[\/\-.]\s*\d{1,2}(\s*[\/\-.]\s*\d{2,4})?\.?$/.test(l)) return void(out.data=l);
+    if(!out.hora && /^\d{1,2}\s*[:h]\s*\d{0,2}$/i.test(l)) return void(out.hora=l);
+    if(!out.modal && modalidadeDoTexto(l)) return void(out.modal=l);
+    if(!out.qtd && /^\d{1,4}$/.test(l)) return void(out.qtd=l);
+    if(!out.qtd && /^\d{1,4}\s*(convidad|pessoa|adulto)/.test(normB(l))) return void(out.qtd=l);
+    textos.push(l);
+  });
+  // sobrou texto: na ordem, vira nome, endereço do cliente e endereço do evento
+  ['nome','endResid','endEvento'].forEach(k=>{ if(!out[k] && textos.length) out[k]=textos.shift(); });
+  return out;
+}
+function aplicarMensagem(txt){
+  const m=lerMensagem(txt), k=doc.ctr, o=doc.orc, feito=[], faltou=[];
+  const marca=(ok,nome)=>(ok?feito:faltou).push(nome);
+
+  if(m.nome){ k.contratante.nome=m.nome; o.cliente=m.nome; }
+  marca(!!m.nome,'nome');
+
+  const dc=m.doc?formatarDoc(m.doc):'';
+  if(dc.replace(/\D/g,'').length>=11) k.contratante.cpf=dc;
+  marca(dc.replace(/\D/g,'').length>=11,'CPF ou CNPJ');
+
+  if(m.endResid) k.contratante.endereco=m.endResid;
+  marca(!!m.endResid,'endereço do cliente');
+
+  if(m.endEvento){ k.endereco=m.endEvento; o.local=m.endEvento; }
+  marca(!!m.endEvento,'endereço do evento');
+
+  const dt=m.data?dataDoTexto(m.data):'';
+  if(dt){ k.data=dt; o.dataEvento=dt; }
+  marca(!!dt,'data do evento');
+
+  const hr=m.hora?horaDoTexto(m.hora):'';
+  if(hr){ k.horaIni=hr; k.horaFimManual=false; }
+  marca(!!hr,'horário de início');
+
+  const mod=m.modal?modalidadeDoTexto(m.modal):'';
+  if(mod){ const s=SERV.find(x=>x[0]===mod); if(s) k.servico=s[3]; }
+  marca(!!mod,'modalidade');
+
+  const q=m.qtd?parseInt(String(m.qtd).replace(/\D/g,'')):0;
+  if(q>0) k.pessoas=q;
+  marca(q>0,'quantidade de convidados');
+
+  autoHoraFim(k); autoTotalCtr(k);
+  return {feito,faltou};
+}
+
+function telaColar(){
+  app().innerHTML=`<div class="tela">
+    <header class="barra"><button type="button" class="voltar" id="bVoltar">‹ Voltar</button></header>
+    <main class="conteudo">
+      <h1>Colar a resposta do cliente</h1>
+      <p class="subt">Cole a mensagem inteira, do jeito que ela chegou. O app separa as informações e preenche o contrato.</p>
+      <label class="campo"><span>Mensagem do cliente</span><textarea id="txtColar" rows="10" placeholder="Nome completo: Maria Souza&#10;CPF: 000.000.000-00&#10;Endereço de residência: ..."></textarea></label>
+      <p class="erro" id="errColar" role="alert"></p>
+    </main>
+    <footer class="rodape"><button type="button" class="cta" id="bPreencher">Preencher o contrato</button></footer>
+  </div>`;
+  const ta=document.getElementById('txtColar'), er=document.getElementById('errColar');
+  requestAnimationFrame(()=>{ crescer(ta); ta.focus(); });
+  ta.addEventListener('input',()=>{ crescer(ta); er.textContent=''; });
+  document.getElementById('bVoltar').onclick=()=>{ passo=0; voltarResumo=false; extra=null; telaPasso(); };
+  document.getElementById('bPreencher').onclick=()=>{
+    if(!ta.value.trim()){ er.textContent='Cole a mensagem do cliente aqui em cima.'; return; }
+    const r=aplicarMensagem(ta.value);
+    if(!r.feito.length){ er.textContent='Não reconheci nenhuma informação nessa mensagem. Confira se colou o texto certo.'; return; }
+    doc.avisoColar = r.faltou.length ? 'Não consegui ler: '+juntarE(r.faltou)+'. Preencha na mão tocando em “Mudar”.' : '';
+    voltarResumo=false; extra=null;
+    telaPronto();
+    toast(`Preenchi ${r.feito.length} ${r.feito.length===1?'informação':'informações'}`);
+  };
+  window.scrollTo(0,0);
 }
 
 function novo(tipo){
@@ -1225,6 +1405,7 @@ function telaPronto(soAbrir){
     <main class="conteudo">
       <h1>Pronto. Confere e manda.</h1>
       <p class="subt" style="margin-bottom:0">${TIPO_NOME[doc.tipo]}. Toque em qualquer linha pra mudar.</p>
+      ${doc.avisoColar?`<div class="aviso-col"><b>Confira</b>${esc(doc.avisoColar)}</div>`:''}
       <div class="resumo">
         ${lista.map((k,i)=>`<button type="button" class="linha-r" data-i="${i}"><span class="r-nome">${PASSOS[k].nome}</span><span class="r-val">${esc(PASSOS[k].resumo())}</span><span class="r-edit">Mudar</span></button>`).join('')}
         ${ehOrc?`<button type="button" class="linha-r" id="bTextos"><span class="r-nome">${doc.tipo==='mao'?'Textos do orçamento':'Textos da 1ª página'}</span><span class="r-val">${doc.orc.textosMudou?'Com mudanças':'O de sempre'}</span><span class="r-edit">Mudar</span></button>`:''}
@@ -1287,7 +1468,7 @@ function guardar(){
   if(doc.tipo==='contrato'){ doc.orc.cliente=doc.ctr.contratante.nome||''; doc.orc.dataEvento=doc.ctr.data||''; doc.orc.local=doc.ctr.endereco||''; doc.orc.pixDe=doc.ctr.contratado; }
   if(!doc.pronto && !(doc.orc.cliente||'').trim()) return;
   doc.criadoPor=doc.criadoPor||usuario; doc.atualizado=new Date().toISOString();
-  const copia=JSON.parse(JSON.stringify(doc));
+  const copia=JSON.parse(JSON.stringify(doc)); delete copia.avisoColar;
   const lista=LS.get('cb_recentes',[]).filter(r=>r.id!==doc.id);
   lista.unshift(copia); LS.set('cb_recentes',lista.slice(0,15));
   const p=LS.get('cb_pendentes',{}); p[doc.id]=copia; LS.set('cb_pendentes',p);
@@ -1352,7 +1533,23 @@ function documento(){
   autoTotal(doc.orc);
   return {pags: doc.tipo==='mao'?paginasMao(doc.orc):paginasBuffet(doc.orc), nome:`Proposta - ${semAcento(doc.orc.cliente)||'cliente'}.pdf`};
 }
+/* contrato que ficaria com a letra pequena demais passa a ter uma segunda folha */
+function paginarContrato(container){
+  const pgs=container.querySelectorAll('.pg.ctr');
+  if(pgs.length!==1) return;                       // já tem duas folhas
+  const pg=pgs[0], m=pg.querySelector('.miolo'); if(!m) return;
+  m.style.transform='';
+  const LIMITE=1123, MENOR=0.88;
+  if(m.scrollHeight<=LIMITE || LIMITE/m.scrollHeight>=MENOR) return;   // cabe, ou encolhe pouco
+  const pg2=document.createElement('div'); pg2.className='pg ctr';
+  const m2=document.createElement('div'); m2.className='miolo'; pg2.appendChild(m2);
+  pg.parentNode.insertBefore(pg2, pg.nextSibling);
+  let guarda=0;
+  while(m.scrollHeight>LIMITE && m.children.length>2 && guarda++<40)
+    m2.insertBefore(m.lastElementChild, m2.firstChild);
+}
 function ajustar(container){
+  paginarContrato(container);
   container.querySelectorAll('.pg').forEach(pg=>{
     const m=pg.querySelector('.miolo'); m.style.transform='';
     const limite=1123-(parseInt(pg.dataset.rodape||'0')); const h=m.scrollHeight;
